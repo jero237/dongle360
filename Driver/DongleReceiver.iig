@@ -1,0 +1,15 @@
+#ifndef DongleReceiver_h
+#define DongleReceiver_h
+
+#include <Availability.h>
+#include <DriverKit/IOService.iig>
+
+// The dongle itself. macOS ignores it, so this selects its USB configuration, which
+// makes its four controller slots appear. Each slot then gets a DongleSlot.
+class DongleReceiver : public IOService {
+public:
+    virtual kern_return_t Start(IOService *provider) override;
+    virtual kern_return_t Stop(IOService *provider) override;
+};
+
+#endif

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>OSBundleUsageDescription</key>
+	<string>Makes Xbox 360 wireless controllers work through the USB wireless receiver.</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<!-- 1817, 657 and 681 are 0719, 0291 and 02A9: every known version of the dongle. -->
+		<key>Receiver</key>
+		<dict>
+			<key>CFBundleIdentifierKernel</key>
+			<string>com.apple.kpi.iokit</string>
+			<key>IOClass</key>
+			<string>IOUserService</string>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>IOUserClass</key>
+			<string>DongleReceiver</string>
+			<key>IOUserServerName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>IOUserServerOneProcess</key>
+			<true/>
+			<key>idVendor</key>
+			<integer>1118</integer>
+			<key>idProductArray</key>
+			<array>
+				<integer>1817</integer>
+				<integer>657</integer>
+				<integer>681</integer>
+			</array>
+		</dict>
+		<!-- Each controller slot. macOS only accepts certain key combinations here, and vendor +
+		     subclass + protocol is one of them. -->
+		<key>Slot</key>
+		<dict>
+			<key>CFBundleIdentifierKernel</key>
+			<string>com.apple.kpi.iokit</string>
+			<key>IOClass</key>
+			<string>IOUserService</string>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostInterface</string>
+			<key>IOUserClass</key>
+			<string>DongleSlot</string>
+			<key>IOUserServerName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>IOUserServerOneProcess</key>
+			<true/>
+			<key>idVendor</key>
+			<integer>1118</integer>
+			<key>bInterfaceSubClass</key>
+			<integer>93</integer>
+			<key>bInterfaceProtocol</key>
+			<integer>129</integer>
+			<!-- Created by DongleSlot when a controller connects. -->
+			<key>PadProperties</key>
+			<dict>
+				<key>IOClass</key>
+				<string>AppleUserHIDDevice</string>
+				<key>IOUserClass</key>
+				<string>DonglePad</string>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>
